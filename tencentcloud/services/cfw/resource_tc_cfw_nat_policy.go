@@ -103,8 +103,9 @@ func ResourceTencentCloudCfwNatPolicy() *schema.Resource {
 			},
 			"order_index": {
 				Type:        schema.TypeInt,
+				Optional:    true,
 				Computed:    true,
-				Description: "Execution order.",
+				Description: "Execution order (rule sequence). If set, it is passed to the API. If omitted, the service assigns the order.",
 			},
 		},
 	}
@@ -168,6 +169,10 @@ func resourceTencentCloudCfwNatPolicyCreate(d *schema.ResourceData, meta interfa
 
 	if v, ok := d.GetOk("scope"); ok {
 		createNatRuleItem.Scope = helper.String(v.(string))
+	}
+
+	if v, ok := d.GetOkExists("order_index"); ok {
+		createNatRuleItem.OrderIndex = helper.IntInt64(v.(int))
 	}
 
 	request.Rules = append(request.Rules, &createNatRuleItem)

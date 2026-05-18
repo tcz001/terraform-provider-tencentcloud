@@ -31,6 +31,7 @@ func TestAccTencentCloudNeedFixCfwNatPolicyResource_basic(t *testing.T) {
 					resource.TestCheckResourceAttrSet("tencentcloud_cfw_nat_policy.example", "direction"),
 					resource.TestCheckResourceAttrSet("tencentcloud_cfw_nat_policy.example", "enable"),
 					resource.TestCheckResourceAttrSet("tencentcloud_cfw_nat_policy.example", "description"),
+					resource.TestCheckResourceAttr("tencentcloud_cfw_nat_policy.example", "order_index", "1"),
 				),
 			},
 			{
@@ -52,6 +53,7 @@ func TestAccTencentCloudNeedFixCfwNatPolicyResource_basic(t *testing.T) {
 					resource.TestCheckResourceAttrSet("tencentcloud_cfw_nat_policy.example", "direction"),
 					resource.TestCheckResourceAttrSet("tencentcloud_cfw_nat_policy.example", "enable"),
 					resource.TestCheckResourceAttrSet("tencentcloud_cfw_nat_policy.example", "description"),
+					resource.TestCheckResourceAttr("tencentcloud_cfw_nat_policy.example", "order_index", "2"),
 				),
 			},
 		},
@@ -69,6 +71,7 @@ resource "tencentcloud_cfw_nat_policy" "example" {
   port           = "-1/-1"
   direction      = 1
   enable         = "true"
+  order_index    = 1
   description    = "policy description."
 }
 `
@@ -84,6 +87,7 @@ resource "tencentcloud_cfw_nat_policy" "example" {
   port           = "-1/-1"
   direction      = 1
   enable         = "true"
+  order_index    = 2
   description    = "policy description update."
 }
 `

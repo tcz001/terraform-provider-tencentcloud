@@ -43,6 +43,7 @@ The following arguments are supported:
 * `target_type` - (Required, String) Access purpose type: For inbound rules, the type can be net, instance, tag, template, group; for outbound rules, it can be net, location, vendor, template.
 * `description` - (Optional, String) Description.
 * `enable` - (Optional, String) Rule status, true means enabled, false means disabled. Default is true.
+* `order_index` - (Optional, Int) Execution order (rule sequence). If set, it is sent to the API. If omitted, the service assigns the order. After apply, the value reflects the current order from the API.
 * `param_template_id` - (Optional, String) Parameter template id. Note: This field may return null, indicating that no valid value can be obtained.
 * `scope` - (Optional, String) Scope of effective rules. ALL: Global effectiveness; ap-guangzhou: Effective territory; cfwnat-xxx: Effectiveness based on instance dimension.
 
@@ -52,7 +53,6 @@ In addition to all arguments above, the following attributes are exported:
 
 * `id` - ID of the resource.
 * `internal_uuid` - Internal ID.
-* `order_index` - Execution order.
 * `uuid` - The unique id corresponding to the rule, no need to fill in when creating the rule.
 
 
@@ -63,4 +63,3 @@ CFW nat policy can be imported using the id, e.g.
 ```
 terraform import tencentcloud_cfw_nat_policy.example 134123
 ```
-
